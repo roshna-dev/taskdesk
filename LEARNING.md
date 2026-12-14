@@ -7,7 +7,7 @@
 1. [x] Watch (65 min): Section 1, Introduction. Section 2, all four lectures. Section 3: First Java Program & Main Method; Keywords, Variables & Data Types; Type Conversion & Operators.
 2. [x] Read: dev.java Your First Steps in Java, then the variables, primitive types and operators pages in Language Basics.
 3. [x] Build: Compile and run a Hello World from the terminal with javac and java , then from IntelliJ. Write TypesPlayground.java : one variable of every primitive type, integer versus decimal division, a cast that loses data, and two strings built at runtime compared with == and with .equals()
-4. [ ] Log: Start a "JavaScript versus Java" table in LEARNING.md with ten differences you met today.
+4. [x] Log: Start a "JavaScript versus Java" table in LEARNING.md with ten differences you met today.
 5. [x] Drill: The first two exercises on the Exercism Java track.
 6. [x] Done when: Both programs run from the terminal and the IDE, and your repo is pushed.
 
@@ -37,7 +37,7 @@
 
 - Faced a main exception in intelliJ then later made my folder as Java source root and the files in the folder are then made java executable files.
 
-------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------------
 
 ### Day 2: Control flow, Arrays, Methods, Strings
 
@@ -133,7 +133,7 @@
 - Setters should validate and not blindly assign.
 - static fields store data shared across all objects of that class and its methods run without needing an object.
 - static final Constants are one value for the whole class and cannot be reassigned. 
-- static keyword can be called with ClassName.VariableName and it does not need an object to be called. 
+- static keyword can be called with className.VariableName and it does not need an object to be called. 
 - Abstraction lets developers hide unnecessary internal details and expose what is necessary. It also lets different classes share a common way to interact.
 - Abstraction can be implemented using Abstract classes and Interfaces. 
 - Interface defines what it can do without telling what it will be doing. 
@@ -161,9 +161,329 @@
 1. [x] Watch (20 min): Section 4: Java Memory & Object Class; Polymorphism in Java. Take the Object Oriented Programming quiz.
 2. [x] Read: Finish dev.java Object-Oriented Programming. Then find the records tutorial under Getting to Know the Language. The course does not cover records, and you use them for every API payload from Week 3.
 3. [x] Build: Implement equals and hashCode on Ticket . Add a console menu: create a ticket, list tickets,assign, change status, add a comment, quit. Keep all data in memory. Write a README that says how to run it. Tag v0 .
-4. [ ] Drill: None. The checkpoint proof task takes this slot
+4. [x] Drill: None. The checkpoint proof task takes this slot.
 
 #### *Notes*
 
 - Every java class inherits from java.lang.Object -> common methods are toString(),equals(), hashCode() and can be used using @Override.
 - toString() helps in reading the data. equals() helps to check if two objects are equal and return boolean value. It will also check null value or if this class belongs to any other class it will return false. hashCode() returns the hashcode of an object. 
+
+#### *What I Learned*
+ - Learnt about hashCode, equals how to override them.
+ - Implemented polymorphism as a example.
+ - Completed the object-oriented programming quiz and got 5/5.
+
+#### *Challenges / Mistakes*
+
+- Faced something difficulties in commiting the files and later used commands and pushed it into github.
+
+
+### Week 1 checkpoint
+
+### Proof task
+
+Model a library. Write an abstract Item with Book and Dvd subclasses and a Borrowable interface. A Member can borrow at most three items. In main , borrow and return items, then print the overdue ones using a lambda filter. It must compile and run.
+
+I can, without looking anything up:
+
+1. [x] Explain what the JDK, the JRE and the JVM each do.
+2. [x] Choose between int , long , double , boolean , char and String , and say why == on strings is a bug.
+3. [x] Write a class with private fields, a constructor, getters and toString.
+4. [x] Explain the difference between an abstract class and an interface, and choose one for a given case.
+5. [x] Override a method and explain what super does. Explain static , with one good use and one bad use.
+6. [x] Write a lambda for a functional interface I defined.
+7. [x] Explain why equals and hashCode are overridden together.
+
+##### Summary 
+
+- JDK - Development and tools, JRE - Runtime environment, JVM - Execution. Basically the JDK has the necessary tools to develop the application meanwhile JRE has runtime and libraries which helps to run the application in runtime environment and lastly JVM is the machine that compiles the source code and executes the javac bytecode.
+- == on strings does not necessarily compares the text in them rather the objects are the one which are compared by using .equals().
+- A class with private fields, a constructor within a class and assign the variables and use getters to read the data and return it and toString() to read the input into console.
+- Abstract class are used when sharing data comes place and interface are used when there is a need for capability or contract. 
+- When overriding a parent method super() keyword can be used to call their fields from the constructor. Static is used throughout the class and its member is shared content. A good use is using it in need of shared content like college name. A bad use can be assigning every field with static might be wrong cause student names are different - assigning it as static is wrong.
+- lambda expression can be used for functional interface, it has .filter, .forEach and basically it can be defined as: .filter(item-> item.isBorrowed && item.getDueDate.isBefore(LocalDate.now());
+- When equals() is true, its hashCode() would be the same also. So both are overridden together. 
+
+#### Reading questions:
+
+1. What does a record give you that a class with getters does not?
+  - record(){} gives us getters,setters and constructors meanwhile a class with getters need constructor definition and setters definition separately and it can also helps in overriding the java object class,toString classes.
+2. Why can a Java array not grow, and how did you work around it in TaskDesk?
+  - Java array is fixed and cannot modify after defining, so using ArrayList<> in Taskdesk helps in dynamic array insertion, modification and deletion. 
+3. Name three differences between a TypeScript interface and a Java interface.
+  - Java interface allows you to implement its methods in different java classes.
+  - Abstract interface is when only one method is present and can be returned using a lambda expression.
+  - A java interface can be implemented by many classes.
+
+## Week 2: Modern Java, Maven, JDBC
+
+
+### Day 1: Exceptions and collections
+
+1. [x] Watch (41 min): Section 5: Exceptions and Try-Catch; Throw, Throws, and Custom Exceptions; Collections: List, Set, Map; Sorting with Comparator.
+2. [x] Read: The exceptions pages in dev.java Annotations and Exceptions, then the List, Set and Map pages in Collections and Streams.
+3. [x] Build: Replace every array in TaskDesk with a List or a Map . An illegal status move now throws your own InvalidTransitionException , and a missing ticket throws TicketNotFoundException . Sort tickets by priority, then by created time, with a Comparator .
+4. [x] Drill: Course exercises "Inventory with Collections and Custom Exceptions", "Validate an Order with Custom Exceptions" and "Sort Products with Comparator".
+5. [x] Done when: No array is left in the model or the menu code.
+
+#### Notes
+
+- Exception basically say something went wrong while the program is running i.e runtime failure. 
+- try{} -> Code that might fail (risky code), catch{} -> Runs when a matching exception is thrown and it handles the error and prints the message. finally{} -> Runs after try or catch and it always runs.
+- Checked exception -> Declare and handle it.
+- Unchecked exception -> Happens during runtime. 
+- throw -> creates an exception and stop the execution immediately. 
+- throws -> might or may throw in case of exception. Typically a warning. 
+- Custom exceptions are used to create own exception class (Logically meaningful).
+- Collections package -> List : Store ordered collection and allows duplicate values. Set : No order Unique collection and does not allow duplicate values. 
+- Types of order in set are HashSet (No order),LinkedHashSet (Keeps insertion order - either ascending or descending), TreeSet(Sorted order).
+- Map -> Store elements in key:value pairs. It is one to one relationship. 
+- Comparator defines a custom ordering rule for objects or default order inside a class. (eg. top 10 movies by rating)
+- Default ordering of comparator is ascending and to make it descending use .reversed().
+- List interface methods are add(index,element),get(index),set(index,element),remove(index), indexOf(element),lastIndexOf(element),subList(start index,end index),subList().clear(), addAll(), getFirst(),addFirst(), getLast(), addLast().
+- Set methods are SortedSet, NavigableSet -> headSet(toElement),tailSet(fromElement),subSet(),ceiling(element),floor(element),lower(ele),higher(ele),pollFirst(),pollLast().
+- To define a navigable set with treeset -> NavigableSet<String> str=new TreeSet<>(Set.of("a","b","c"));
+- To create a Map -? Map<Integer,String> map=Map.of(1,"one",2,"two"); but for multiple entries can use -> Map<Integer, String> map=Map.ofEntries(Map.entry(1,"one"),Map.entry(2,"two"));
+- Main basic definition of map -> Map<Integer,String> ages=new HashMap<>(); ages.put();ages,get();ages,containsKey();
+
+#### What I Learned
+
+- Implemented Custom exceptions, List, HashMap.
+- Validated conditions and if invalid I threw a custom exception.
+- Learnt about the custom order in comparator sorting which can be used in case of static values.
+  
+#### Challenges/Mistakes
+
+- Custom comparator ordering with return statement was complex, so learnt a new way to perform the action. 
+
+---------------------------------------------------------------------------------------------------------
+
+### Day 2: Streams, Optional, dates, money
+
+1. [x] Watch (34 min): Section 5: Date-Time API; Optional and BigDecimal; Stream API Essentials; Method References. Take the Core & Modern Java quiz.
+2. [x] Read: The Stream API pages in dev.java Collections and Streams, then Baeldung's Guide to Java Optional.
+3. [x] Build: Add four reports written with streams and no loops: open tickets per agent, average age of open tickets in hours, the three oldest unresolved tickets, and tickets resolved in the last seven days. Change findById to return Optional<Ticket> .
+4. [x] Log: Take five map , filter or reduce chains from one of your Node projects and write the Java stream version beside each.
+5. [x] Drill: Course exercises "Employee Report with Streams, Comparators and Optional", "Check Appointment Availability" and "Calculate Shopping Cart Totals with BigDecimal".
+6. [x] Done when: The four reports contain no for or while .
+
+#### Notes
+
+- LocalDate - Stores only year, month and date. No timezone.
+- LocalDateTime - Stores both the timezone and the YMD.
+- Period - Measures a difference between dates.
+- Duration - Measures difference between time. (java.time).
+- Optional : Container may hold value or be empty. 
+- BigDecimal : Performs precise decimal arithmetic. Used when rounding error risks. It stores exact decimal values. 
+- Stream API : Processing pipeline over a data source, usually a List.
+- starts with stream().keywords
+- Terminal operations (condition checking and printing in same/one statement) performs an action and it cannot be reused.
+- It does chain operations like filter->sort->map->collect.
+- Few terminal operations are toList, count, anyMatch, forEach, findFirst.
+- Method References : Used :: to refer to an existing method without calling it yet. The method runs later when the functional interface method is invoked. Helps in shortening the lambdas.
+- Four types : static method (className::staticMethod), instance method of particular obj(object::instanceMethod),instance method of arbitrary obj(className::instanceMethod),constuctor(className::new).
+
+#### What I Learned
+
+- Learnt to implement datetime api with bigDecimal. 
+- Made efficient code using streams() api. 
+
+#### Challenges/Mistakes
+
+--------------------------------------------------------------------------------------------------------
+
+### Day 3: Maven and testing
+1. [x] Watch (33 min): Section 7, all four lectures. Take the Maven and Java Project Structure quiz.
+2. [x] Read: Maven in 5 Minutes, then the Writing Tests chapter of the JUnit 5 User Guide.
+3. [x] Build: Convert TaskDesk to a Maven project with the standard folder layout. Add JUnit 5. Write at least 15 tests: every legal and illegal status move, each report, and the sort order.
+4. [x] Log: Map npm to Maven in your own words: package.json , node_modules , scripts, lockfile.
+5. [x] Drill: Two Exercism exercises that use collections or streams.
+6. [x] Done when: mvn test is green and mvn package builds a jar that runs from the terminal.
+
+#### Notes
+
+- Maven is a project management tool and it helps to organize code, compilation, packages and runs test using structure.
+- POM - Project Object Model. Maven is described in pom.xml.
+- src/main/java - production code, src/main/resources - config and non java files, src/test/java - unit test etc., target/ - generated build output, pom.xml - project identity, java version, dependencies, plugins. 
+- Maven project structure contains -> groupId:artificatId:version. groupId -> library group, artifcatId -> library name, version -> library version.
+- The xml syntax for the structure is :dep--dep--groupId--/groupId--artifactId--/artifactId--version--/version--/deps--/depy.
+- If you need an external library it should be declared in pom.xml.
+- Common scopes -> compile(default), test, provided.
+- JUnit tests are used to test our java program logic and methods. 
+- @Test annotation is used for JUnit tests. 
+- assertTrue(),assertFalse(),assertThrows(Exception.class,()), assertEquals(expected val,actual val) is a JUnit assertion.
+- Lifecycle is the full build recipe(entire process), Phase is a one step in the recipe and plugin is the tool that does the actual work for the phase.
+- mvn package -> gives the built output, run testcases, gives output. 1. validate, 2.compile, 3.test-compile, 4. test,5.package (JAR).
+- Phases:
+  - mvn compile -> compile java src code into .class file
+  - mvn test -> compile + run tests.
+  - mvn package -> compile + test + JAR in target/
+  - mvn install -> everything in package + copy JAR to local maven code. 
+  - mvn clean -> delete the target/ folder (starts fresh build)
+- Plugin is what executes the phase. 
+- The package phase produces a JAR folder. 
+- syntax : java -jar target/example-abc-1.0.0.jar.
+- To turn a profile on : mvn package -P"name".
+- Profiles switch between dev,test, prod builds using -Pdev,-Ptest or -Pprod.
+- Resource filtering replaces ${..} placeholders during mvn package. 
+- A single module has one pom.xml, one src folders, one JAR.
+- Multi-module architecture is used large scale applications. Separate layers that share code or build together.
+- Root pom lists the child modules and shared settings. 
+- Each child module links to the parent and can depend on other modules as needed.
+
+#### What I Learned
+
+- Converted my taskdesk java project into maven project structure layout. 
+- Expanded my project structure and removed the compact middle packages for better readable structure. 
+- Performed 12 test cases for legal and illegal status moves, reports and sort orders. Totally 17 tests are passed. 
+- Maven project configured.
+- JUnit tests running.
+- mvn test successful.
+- mvn package successful.
+- JAR created and executed from the terminal.
+
+#### Challenges/Mistakes
+
+- Converting into maven resulted in compact middle packages and treated the inner folder as sources root, so removed the appearance of my project from compact middle packages to simple directory structure. 
+--------------------------------------------------------------------------------------------------------
+
+### Day 4:  SQL refresh and JDBC basics
+
+1. [x] Watch (33 min, plus any SQL you need): Section 9: Why JDBC Exists & Connecting Java to PostgreSQL; Statement vs PreparedStatement & SQL Injection; Reading ResultSet Data. From section 8, watch only what you need, such as the joins and entity-relationship lectures.
+2. [x] Read: The pages on processing SQL statements and on prepared statements in Oracle's JDBC Basics.
+3. [x] Build: Write schema.sql with users , tickets and comments tables and their foreign keys. Define a TicketRepository interface. Your in-memory code becomes InMemoryTicketRepository . Add JdbcTicketRepository with findAll , findById and save , using PreparedStatement only. Read database credentials from environment variables.
+4. [x] Drill: Course exercise "Map Database Rows to Java Objects". If you skipped section 8, also do "Query an Online Store Database" to confirm you did not need it.
+5. [x] Done when: A ticket saved through JDBC is visible in your database client.
+
+#### Notes
+
+- SQL stands for Structured Query Language. Used to store data in database and retrieve information as needed. Tables consists of rows and columns. Record is a row. RDBMS is the software or management system that used to manage the databases. Few databases are MySQL, PostgreSql, SQLite, MariaDB.
+- Schema is a structure of the database.
+- SERIAL command is used for auto-increment id.
+- DECIMAl(5,2) tells it accept 5 numbers with 2 decimal points.
+- Entity relationships defines the relation between two tables and its fields.
+- SQL commands -> DDL (CREATE,ALTER,DROP,TRUNCATE,RENAME), DML(INSERT,UPDATE,DELETE,SELECT), DCL (GRANT,REVOKE), TCL(BEGIN,COMMIT,SAVEPOINT,ROLLBACK).
+- DTO (Data Transfer Objects) -> transfer data between different layers of application. (between db and application layer). DQL (Data Query Language) -> part of DML that retrieves data from the DBs (SELECT).
+- Database Normalization -> Reduce data redundancy and improve data integrity.
+- Types are UNF, 1NF,2NF,3NF,BCNF, etc.
+- INNER JOIN -> Gives common columns from both tables.
+- LEFT JOIN -> intersection and left table.
+- RIGHT JOIN -> intersection and right table.
+- FULL OUTER JOIN -> intersection, left and right table.
+- Aggregate functions -> SUM(), AVG(), COUNT(), MIN(),MAX(). 
+- JDBC is a Java Database Connectivity and is Java's standard API which talks to relational DB.
+- It starts a session and has statements that execute.
+- To trigger a connection, use a try-catch exception to getConnection() from the DriverManager.
+- PreparedStatement -> placeholder(?),binding (setString,setInt),index(starts at 1),executeQuery(SELECT),executeUpdate(INSERT,DELETE,UPDATE).
+
+#### What I Learned
+
+- Learnt how to design ER diagrams (scaler).
+- Learnt to connect java to database using JDBC.
+- Implemented a connection with JDBC and handled exception.
+- Learnt about ResultSet and how it handles queries.
+- Connected Java to PostgreSQL.
+- Read database credentials from environment variables.
+- Created and connected JdbcTicketRepository.
+- Inserted users into PostgreSQL.
+- Created a Java Ticket object.
+- Used repository.save(ticket) to insert it.
+- Verified the saved ticket in pgAdmin.
+
+#### Challenges/Mistakes
+
+--------------------------------------------------------------------------------------------------------
+### Day 5:  Transactions, finish v1
+
+1. [x] Watch (26 min): Section 9: Inserting and Updating with JDBC; JDBC Transactions; Why Raw JDBC Becomes Painful. Take the JDBC Essentials quiz.
+2. [x] Read: The Using Transactions page in Oracle's JDBC Basics.
+3. [x] Build: Finish JdbcTicketRepository with update, delete and comments. Write assignAndComment , which assigns a ticket and adds a system comment in one transaction. Write a test that forces a failure and proves both changes roll back. Add a command-line flag that switches between the in-memory and JDBC repositories. Tag v1 .
+4. [x] Drill: Course exercise "Transfer Money Atomically".
+5. [x] Done when: The same menu works against memory and against PostgreSQL with no other code change.
+
+#### Notes
+
+- Update and Delete uses the executeUpdate() for updating and deleting the values.
+- Transactions helps in data integrity and by that we can rollback the committed data. 
+- For transactions, use connection.setAutoCommit(false) in try block, catch the exception -> if any exception arises you need to connection.rollback(); and in finally block do setAutoCommit(true);. So inside the try() -> you will need the try-with-resources(PreparedStatement) to execute the operations and will use the executeUpdate(), later you will connection.commit() after the operations.
+
+#### What I Learned
+
+- Implemented update() and delete() in my jdbcTicketRepository with sql query and preparedStatement.
+- All 18 JUnit Tests passed.
+- git add .
+  git commit -m "Complete TaskDesk v1 JDBC repository"
+  git tag v1
+  git push
+  git push origin v1
+
+
+#### Challenges/Mistakes
+
+
+### Week 2 checkpoint
+
+### Proof task
+
+Start from an empty folder. Create a Maven project with a Product record and 20 products defined in code. Write three stream queries: total stock value using BigDecimal , the cheapest product in each category, and the names of out-of-stock products in order. Add one custom exception and a JUnit test for each query. Then save and load the products through JDBC with a PreparedStatement .
+
+I can, without looking anything up:
+
+1.[x] Choose between a List , a Set and a Map , and explain the choice.
+2.[x] Write a stream that filters, maps and groups.
+3.[x] Explain checked and unchecked exceptions, and when I write my own.
+4.[x] Use Optional without calling get() blindly.
+5.[x] Explain why money uses BigDecimal and not double.
+6.[x] Create a Maven project, add a dependency, run the tests and build a jar from the terminal.
+7.[x] Explain why a PreparedStatement prevents SQL injection.
+8.[x] Write a JDBC transaction with a commit and a rollback
+
+#### Reading questions:
+1. Which lifecycle phases run when you type mvn package ?
+  - It compiles, tests, and loads a JAR file in the /target folder.
+2. What is the difference between an intermediate and a terminal stream operation?
+  - Terminal stream operation performs action like condition checking and printing in one statment and cannot be reused, few are ListOf(),count(),findFirst(), forEach(). Meanwhile, intermediate operations used to perform condition checking and is printed later, few are filter(), map(), etc.
+3. What made raw JDBC painful for you this week? Keep the answer for Week 4.
+--------------------------------------------------------------------------------------------------------
+## Week 3: Spring and Spring Boot REST
+
+### Day 1: Why Spring, your first boot app, beans
+
+1.[ ] Watch (52 min): Section 11: Why Spring Framework Exists; Your First Spring Boot Project; Understanding Spring Beans.
+2.[ ] Read: The introduction and container overview in the Spring Framework reference, The IoC Container.
+3.[ ] Build: Generate a project named taskdesk-api at start.spring.io with Spring Web only. Move your model and service classes in. Add GET /api/health , which returns a status and the server time.
+4.[ ] Log: Start a one-page Express-to-Spring sheet. Begin with app.listen , routers, middleware and module imports.
+5.[ ] Drill: Type out the Spring guide Building a RESTful Web Service.
+6.[ ] Done when: The app starts with mvn spring-boot:run and the health endpoint answers in Postman.
+
+#### Notes
+#### What I Learned
+#### Challenges/Mistakes
+
+### Day 2: Dependency Injection and auto-configuration
+
+1.[ ] Watch (31 min): Section 11: Dependency Injection in Spring; Spring Framework vs Spring Boot; How Spring Boot Auto-Configuration Works. Take the Spring and Spring Boot Fundamentals quiz.
+2.[ ] Read: Spring Boot reference: Externalized Configuration and Profiles.
+3.[ ] Build: Add the JDBC starter and the PostgreSQL driver. Make TicketService depend on the TicketRepository interface through its constructor. Register your Week 2 in-memory and JDBC repositories as beans, and choose between them with a profile. Move every setting into application.properties or an environment variable.
+4.[ ] Log: Start the app once with --debug . Note three things Spring Boot configured for you.
+5.[ ] Drill: Course exercise "Refactor to Dependency Injection".
+6.[ ] Done when: Changing the active profile switches storage with no code change.
+
+#### Notes
+#### What I Learned
+#### Challenges/Mistakes
+
+### Day 3: Controllers, DTOs, repositories
+
+1.[ ] Watch (68 min): Section 12: How Spring Handles Requests; Building REST Controllers & Data Transfer Objects (DTOs); Connecting to the Database: Repository Interfaces.
+2.[ ] Read: Type out the Spring guide Accessing Data with JPA.
+3.[ ] Build: Add Spring Data JPA. Make Ticket an entity and replace both hand-written repositories with one interface that extends JpaRepository . Add GET /api/tickets , GET /api/tickets/{id} and POST /api/ tickets . Use records for the request and response payloads, so an entity never leaves the service layer.
+4.[ ] Log: Compare today's repository with last Friday's JDBC code. Count the lines you deleted.
+5.[ ] Drill: Two Exercism exercises, to keep your plain Java sharp.
+6.[ ] Done when: A ticket created in Postman survives an app restart.
+
+#### Notes
+#### What I Learned
+#### Challenges/Mistakes
+
+

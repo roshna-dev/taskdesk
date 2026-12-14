@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$PROJECT_DIR$/schema.sql" value="41f49d68-0f58-492f-add7-1ba07c066cba" />
+    <file url="file://$PROJECT_DIR$/src/main/java/com/taskdesk/model/JdbcTicketRepository.java" value="41f49d68-0f58-492f-add7-1ba07c066cba" />
+  </component>
+</project>
