@@ -281,7 +281,7 @@ I can, without looking anything up:
 - It does chain operations like filter->sort->map->collect.
 - Few terminal operations are toList, count, anyMatch, forEach, findFirst.
 - Method References : Used :: to refer to an existing method without calling it yet. The method runs later when the functional interface method is invoked. Helps in shortening the lambdas.
-- Four types : static method (className::staticMethod), instance method of particular obj(object::instanceMethod),instance method of arbitrary obj(className::instanceMethod),constuctor(className::new).
+- Four types : static method (className::staticMethod), instance method of particular obj(object::instanceMethod),instance method of arbitrary obj(className::instanceMethod),constructor(className::new).
 
 #### What I Learned
 
@@ -360,7 +360,7 @@ I can, without looking anything up:
 - SQL stands for Structured Query Language. Used to store data in database and retrieve information as needed. Tables consists of rows and columns. Record is a row. RDBMS is the software or management system that used to manage the databases. Few databases are MySQL, PostgreSql, SQLite, MariaDB.
 - Schema is a structure of the database.
 - SERIAL command is used for auto-increment id.
-- DECIMAl(5,2) tells it accept 5 numbers with 2 decimal points.
+- DECIMAL(5,2) tells it accept 5 numbers with 2 decimal points.
 - Entity relationships defines the relation between two tables and its fields.
 - SQL commands -> DDL (CREATE,ALTER,DROP,TRUNCATE,RENAME), DML(INSERT,UPDATE,DELETE,SELECT), DCL (GRANT,REVOKE), TCL(BEGIN,COMMIT,SAVEPOINT,ROLLBACK).
 - DTO (Data Transfer Objects) -> transfer data between different layers of application. (between db and application layer). DQL (Data Query Language) -> part of DML that retrieves data from the DBs (SELECT).
@@ -411,11 +411,6 @@ I can, without looking anything up:
 
 - Implemented update() and delete() in my jdbcTicketRepository with sql query and preparedStatement.
 - All 18 JUnit Tests passed.
-- git add .
-  git commit -m "Complete TaskDesk v1 JDBC repository"
-  git tag v1
-  git push
-  git push origin v1
 
 
 #### Challenges/Mistakes
@@ -429,61 +424,170 @@ Start from an empty folder. Create a Maven project with a Product record and 20 
 
 I can, without looking anything up:
 
-1.[x] Choose between a List , a Set and a Map , and explain the choice.
-2.[x] Write a stream that filters, maps and groups.
-3.[x] Explain checked and unchecked exceptions, and when I write my own.
-4.[x] Use Optional without calling get() blindly.
-5.[x] Explain why money uses BigDecimal and not double.
-6.[x] Create a Maven project, add a dependency, run the tests and build a jar from the terminal.
-7.[x] Explain why a PreparedStatement prevents SQL injection.
-8.[x] Write a JDBC transaction with a commit and a rollback
+1. [x] Choose between a List , a Set and a Map , and explain the choice.
+2. [x] Write a stream that filters, maps and groups.
+3. [x] Explain checked and unchecked exceptions, and when I write my own.
+4. [x] Use Optional without calling get() blindly.
+5. [x] Explain why money uses BigDecimal and not double.
+6. [x] Create a Maven project, add a dependency, run the tests and build a jar from the terminal.
+7. [x] Explain why a PreparedStatement prevents SQL injection.
+8. [x] Write a JDBC transaction with a commit and a rollback
 
 #### Reading questions:
 1. Which lifecycle phases run when you type mvn package ?
   - It compiles, tests, and loads a JAR file in the /target folder.
 2. What is the difference between an intermediate and a terminal stream operation?
-  - Terminal stream operation performs action like condition checking and printing in one statment and cannot be reused, few are ListOf(),count(),findFirst(), forEach(). Meanwhile, intermediate operations used to perform condition checking and is printed later, few are filter(), map(), etc.
+  - Terminal stream operation performs action like condition checking and printing in one statement and cannot be reused, few are ListOf(),count(),findFirst(), forEach(). Meanwhile, intermediate operations used to perform condition checking and is printed later, few are filter(), map(), etc.
 3. What made raw JDBC painful for you this week? Keep the answer for Week 4.
 --------------------------------------------------------------------------------------------------------
 ## Week 3: Spring and Spring Boot REST
 
 ### Day 1: Why Spring, your first boot app, beans
 
-1.[ ] Watch (52 min): Section 11: Why Spring Framework Exists; Your First Spring Boot Project; Understanding Spring Beans.
-2.[ ] Read: The introduction and container overview in the Spring Framework reference, The IoC Container.
-3.[ ] Build: Generate a project named taskdesk-api at start.spring.io with Spring Web only. Move your model and service classes in. Add GET /api/health , which returns a status and the server time.
-4.[ ] Log: Start a one-page Express-to-Spring sheet. Begin with app.listen , routers, middleware and module imports.
-5.[ ] Drill: Type out the Spring guide Building a RESTful Web Service.
-6.[ ] Done when: The app starts with mvn spring-boot:run and the health endpoint answers in Postman.
+1.[x] Watch (52 min): Section 11: Why Spring Framework Exists; Your First Spring Boot Project; Understanding Spring Beans.
+2.[x] Read: The introduction and container overview in the Spring Framework reference, The IoC Container.
+3.[x] Build: Generate a project named taskdesk-api at start.spring.io with Spring Web only. Move your model and service classes in. Add GET /api/health , which returns a status and the server time.
+4.[x] Log: Start a one-page Express-to-Spring sheet. Begin with app.listen , routers, middleware and module imports.
+5.[x] Drill: Type out the Spring guide Building a RESTful Web Service.
+6.[x] Done when: The app starts with mvn spring-boot:run and the health endpoint answers in Postman.
 
 #### Notes
+
+- Spring framework makes java simple. Helps to build enterprise level and web applications with java. 
+- Few annotations for API are @RestController, @RequestMapping, @GetMapping.
+- Spring Boot application is compiled by : mvn spring-boot:run.
+- Spring bean is a java object created,configured,injected and destroyed by the spring IoC container. It is registered with @Component or @Bean methods. The IoC(Inversion of Control) container creates objects, manages dependencies and wires the system.
+- @Component -> marks a class as a bean candidate.
+- Scope tells how many instances exists and how long they live. The default scope is singleton.
+- The lifecycle phases include -> Create,Inject,Initialize,Use and Destroy
+- @PostContruct hook is used after construction and injection.
+- @PreDestroy hook is used before destruction.
+- Scopes are singleton,prototype,request,session,application.
+
 #### What I Learned
+
+- Spring web is used to create a api based application which helps in service,controllers and models.
+- Learnt to make api calls from postman using get request.
+
 #### Challenges/Mistakes
+  
+------------------------------------------------------------
 
 ### Day 2: Dependency Injection and auto-configuration
 
-1.[ ] Watch (31 min): Section 11: Dependency Injection in Spring; Spring Framework vs Spring Boot; How Spring Boot Auto-Configuration Works. Take the Spring and Spring Boot Fundamentals quiz.
-2.[ ] Read: Spring Boot reference: Externalized Configuration and Profiles.
-3.[ ] Build: Add the JDBC starter and the PostgreSQL driver. Make TicketService depend on the TicketRepository interface through its constructor. Register your Week 2 in-memory and JDBC repositories as beans, and choose between them with a profile. Move every setting into application.properties or an environment variable.
-4.[ ] Log: Start the app once with --debug . Note three things Spring Boot configured for you.
-5.[ ] Drill: Course exercise "Refactor to Dependency Injection".
-6.[ ] Done when: Changing the active profile switches storage with no code change.
+1.[x] Watch (31 min): Section 11: Dependency Injection in Spring; Spring Framework vs Spring Boot; How Spring Boot Auto-Configuration Works. Take the Spring and Spring Boot Fundamentals quiz.
+2.[x] Read: Spring Boot reference: Externalized Configuration and Profiles.
+3.[x] Build: Add the JDBC starter and the PostgreSQL driver. Make TicketService depend on the TicketRepository interface through its constructor. Register your Week 2 in-memory and JDBC repositories as beans, and choose between them with a profile. Move every setting into application.properties or an environment variable.
+4.[x] Log: Start the app once with --debug . Note three things Spring Boot configured for you.
+5.[x] Drill: Course exercise "Refactor to Dependency Injection".
+6.[x] Done when: Changing the active profile switches storage with no code change.
 
 #### Notes
+
+- Dependency injection is a mechanism where an object receives its dependencies from outside instead of creating with 'new' keyword.
+- @Autowired is used for field injection and constructor injection is the most preferred one. @Primary hook is used for default type and @Qualifier is used to pick a bean by name.
+- In case of two beans use, @Primary to mark any one as default.
+- Spring framework gives you core java tools like Dependency Injection and Spring MVC.
+- Spring Boot sits on top of Spring with auto-configuration, embedded servers,starters and actuators to make app setup faster and hassle-free. Spring boot is basically automation of manual work.
+- Spring framework can be used if there's a need for custom control over configuration and Spring boot can be used for modern REST APIs, prototypes and microservices.
+- Spring boot starter parent configures the tomcat server.
+- Spring boot auto-configuration -> focuses and configures spring applications based on dependencies. It first scans what libraries exists, loads the 'autoconfiguration.imports' and verifies and creates beans.
+  
+#### What I Learned
+
+Three things Spring Boot configured automatically:
+
+1. DataSourceAutoConfiguration
+  - Spring Boot detected the JDBC starter and PostgreSQL driver.
+  - It automatically configured a database connection using HikariCP.
+2. DispatcherServletAutoConfiguration
+  - Spring Boot configured the DispatcherServlet.
+  - This is the component that receives incoming HTTP requests and routes them to your controllers.
+3. JacksonAutoConfiguration
+  - Spring Boot configured Jackson for JSON handling.
+  - This allows your Java objects and responses to be converted into JSON.
+  
+#### Challenges/Mistakes
+
+----------------------------------------------------------
+### Day 3: Controllers, DTOs, repositories
+
+1.[x] Watch (68 min): Section 12: How Spring Handles Requests; Building REST Controllers & Data Transfer Objects (DTOs); Connecting to the Database: Repository Interfaces.
+2.[x] Read: Type out the Spring guide Accessing Data with JPA.
+3.[x] Build: Add Spring Data JPA. Make Ticket an entity and replace both hand-written repositories with one interface that extends JpaRepository . Add GET /api/tickets , GET /api/tickets/{id} and POST /api/ tickets . Use records for the request and response payloads, so an entity never leaves the service layer.
+4.[x] Log: Compare today's repository with last Friday's JDBC code. Count the lines you deleted.
+5.[x] Drill: Two Exercism exercises, to keep your plain Java sharp.
+6.[x] Done when: A ticket created in Postman survives an app restart.
+
+#### Notes
+
+- A web server in spring boot helps the application listen for incoming HTTP requests and send back HTTP responses.
+- MVC is an architectural pattern where code is organized and structured. Model, View, Controller.
+- Controller is the entry point for HTTP requests.
+- Its responsibilities include coordination the request-response flow and should not contain any business logic.
+- Model represents app data.
+- View renders the output. It can be JSON,XML.
+- The response is handled by HttpMessageConvertors which converts into JSON.
+- Spring MVC flow -> 
+  - The client(eg.postman) sends a HTTP request to the embedded server(tomcat) which is listening on a particular port. 
+  - The DispatcherServlet receives it and acts a front controller manager and delegates it to the HandlerMapping.
+  - The HandlerMapping identifies the right controller method which the client requested from the set of methods and delegates to HandlerAdapter.
+  - The HandlerAdapter is responsible for invoking the controller method and gives the control to the Controller.
+  - The Controller invokes the service layer which handles the business logic.
+  - If DB is included, then repository comes into place which talks with the DB. If not, the controller should return the value which is requested that can be POJO or DTO. 
+  - The java object is converted into JSON to send as a response. It is converted using HttpMessageConverter.
+  - The JSON is sent back as a response to the client.
+- Few of the MVC packages names can be controllers,services,repositories,configs,utils,dtos.
+- REST API is created inside controllers.
+- @RequestMapping match requests based on URL, HTTP method,headers. Variants are Get,Post,Put,Delete,Patch.
+- Repository allows the data access by connecting to databases.
+- JPA manages all relational data. It defines the rules and APIs. Hibernate is used as a JPA provider.
+- Spring data JPA sits on top of JPA. Implementation will be provided by hibernate which talks to the jdbc and gives result.
+- h2 database,h2 console and jpa are installed in pom.xml.
+- @Entity and @Table enables table creation. (class level annotation).
+- @Id, @GeneratedValue(strategy=GenerationType.AUTO) -> generates unique ids.
+- interface Repository extends the JpaRepository -> this allows the CRUD operations.
+
 #### What I Learned
 #### Challenges/Mistakes
 
-### Day 3: Controllers, DTOs, repositories
+------------------------------------------------------------------------------------------------------------------------------------------
 
-1.[ ] Watch (68 min): Section 12: How Spring Handles Requests; Building REST Controllers & Data Transfer Objects (DTOs); Connecting to the Database: Repository Interfaces.
-2.[ ] Read: Type out the Spring guide Accessing Data with JPA.
-3.[ ] Build: Add Spring Data JPA. Make Ticket an entity and replace both hand-written repositories with one interface that extends JpaRepository . Add GET /api/tickets , GET /api/tickets/{id} and POST /api/ tickets . Use records for the request and response payloads, so an entity never leaves the service layer.
-4.[ ] Log: Compare today's repository with last Friday's JDBC code. Count the lines you deleted.
-5.[ ] Drill: Two Exercism exercises, to keep your plain Java sharp.
-6.[ ] Done when: A ticket created in Postman survives an app restart.
+### Day 4: Service layer,updates and validation
+
+1. [x] Watch (40 min): Section 12: Writing Business Logic: The Service Layer; Updating and Deleting Data (PUT, PATCH, DELETE); Validating API Inputs & Custom Rules.
+2. [x] Read: The Annotated Controllers chapter, including its validation page, in the Spring Framework reference, Spring Web MVC.
+3. [x] Build: Put status moves and assignment in TicketService , so the controller stays thin. Add PUT /api/tickets/{id} , PATCH /api/tickets/{id}/status , PATCH /api/tickets/{id}/assignee and DELETE /api/tickets/{id} . Add Bean Validation to the request records. Write one custom validator: an URGENT ticket needs a description of at least 20 characters.
+4. [x] Drill: Course exercises "Service Layer: DTO Validation and Mapping" and "Apply a Partial User Profile Update".
+5. [x] Done when: No controller method contains an if about business rules
 
 #### Notes
+
+- Service layer solves being an intermediate between controller and repository, @Service handles all the bean.
+- Business logic will be handled by service layer, HTTP methods will be handled by controller and the data is fetched from the DB using the repository which follows a three tier architecture -> controller, service and repository.
+- Validation can be done using @Bean or @Valid or @NotBlank.
+
+
 #### What I Learned
+
+
+
+#### Challenges/Mistakes
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
+### Day 5: Error Handling, tag v2
+
+1. [x] Watch (21 min): Section 12: Handling Errors & Returning Meaningful API Responses; Mapping Database Entities to API Responses. Take the Spring MVC and REST API Development quiz.
+2. [x] Read: The Error Responses page in the Spring Framework reference, Spring Web MVC.
+3. [x] Build: Add one @RestControllerAdvice class. Return 404 for a missing ticket, 400 with field errors for failed validation, and 409 for an illegal status move, all in the same error shape. Add endpoints for users and for comments on a ticket. Finish your Express-to-Spring sheet. Tag v2 .
+4. [x] Drill: Course exercises "Map Exceptions to API Error Responses" and "Review a Spring Boot REST API Before Production".
+5. [x] Done when: Every error in your Postman collection returns the same JSON shape.
+
+#### Notes
+
+#### What I Learned
+
 #### Challenges/Mistakes
 
 
