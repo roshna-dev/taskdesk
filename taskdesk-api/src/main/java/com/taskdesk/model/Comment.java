@@ -10,12 +10,15 @@ public class Comment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     @ManyToOne
-    @JoinColumn(name ="ticket_id")
+    @JoinColumn(name ="ticket_id",nullable = false)
     private Ticket ticket;
     @ManyToOne
-    @JoinColumn(name="author_id")
+    @JoinColumn(name="author_id",nullable = false)
     private User author;
+    @Column(nullable=false,length=2000)
     private String body;
+    @Temporal(TemporalType.TIMESTAMP)
+    @Column(nullable = false, updatable = false)
     private Date createdAt;
 
     public Comment() {}
@@ -24,7 +27,10 @@ public class Comment {
         this.ticket=ticket;
         this.author=author;
         this.body=body;
-        this.createdAt=new Date();
+    }
+    @PrePersist
+    protected void onCreate() {
+        createdAt = new Date();
     }
     public int getId(){
         return id;
@@ -35,9 +41,9 @@ public class Comment {
     public Ticket getTicket(){
         return ticket;
     }
-    //    public void setTicket(String ticket){
-//        this.ticket=ticket;
-//    }
+        public void setTicket(Ticket ticket){
+        this.ticket=ticket;
+    }
     public User getAuthor(){
         return author;
     }

@@ -1,9 +1,7 @@
 package com.taskdesk.repository;
 
 import com.taskdesk.api.exception.TicketNotFoundException;
-import com.taskdesk.model.Comment;
-import com.taskdesk.model.Ticket;
-import com.taskdesk.model.User;
+import com.taskdesk.model.*;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -53,7 +51,7 @@ public class JdbcTicketRepository implements TicketRepository {
                                 result.getString("assignee_role")
                         );
                     }
-                    Ticket ticket = new Ticket(title, description, result.getString("status"), priority, reporter, assignee);
+                    Ticket ticket = new Ticket(title, description, TicketStatus.valueOf(result.getString("status")), TicketPriority.valueOf(priority), reporter, assignee);
                     ticket.setId(id);
                     ticket.setCreatedAt(result.getTimestamp("created_at"));
                     ticket.setUpdatedAt(result.getTimestamp("updated_at"));
@@ -102,7 +100,7 @@ public class JdbcTicketRepository implements TicketRepository {
                                 result.getString("assignee_role")
                         );
                     }
-                    Ticket ticket = new Ticket(title, description,result.getString("status"),priority,reporter,assignee);
+                    Ticket ticket = new Ticket(title, description, TicketStatus.valueOf(result.getString("status")), TicketPriority.valueOf(priority),reporter,assignee);
                     ticket.setId(ticketId);
                     ticket.setCreatedAt(result.getTimestamp("created_at"));
                     ticket.setUpdatedAt(result.getTimestamp("updated_at"));
@@ -124,8 +122,8 @@ public class JdbcTicketRepository implements TicketRepository {
         try(PreparedStatement statement = connection.prepareStatement(sql,PreparedStatement.RETURN_GENERATED_KEYS)){
             statement.setString(1,ticket.getTitle());
             statement.setString(2,ticket.getDescription());
-            statement.setString(3,ticket.getStatus());
-            statement.setString(4,ticket.getPriority());
+            statement.setString(3,ticket.getStatus().name());
+            statement.setString(4,ticket.getPriority().name());
             statement.setInt(5,ticket.getReporter().getId());
             if(ticket.getAssignee()!=null){
                 statement.setInt(6,ticket.getAssignee().getId());
@@ -155,8 +153,8 @@ public class JdbcTicketRepository implements TicketRepository {
         try(PreparedStatement statement = connection.prepareStatement(sql)){
             statement.setString(1,ticket.getTitle());
             statement.setString(2,ticket.getDescription());
-            statement.setString(3,ticket.getStatus());
-            statement.setString(4,ticket.getPriority());
+            statement.setString(3,ticket.getStatus().name());
+            statement.setString(4,ticket.getPriority().name());
             statement.setInt(5,ticket.getReporter().getId());
             if(ticket.getAssignee()!=null){
                 statement.setInt(6,ticket.getAssignee().getId());

@@ -21,14 +21,14 @@ public class CommentController {
 
     @GetMapping
     public List<CommentResponse> getComments(
-            @PathVariable Long ticketId) {
+            @PathVariable Integer ticketId) {
 
         return commentService.getComments(ticketId);
     }
 
     @PostMapping
     public CommentResponse addComment(
-            @PathVariable Long ticketId,
+            @PathVariable Integer ticketId,
             @Valid @RequestBody CommentRequest request) {
 
         return commentService.addComment(ticketId, request);

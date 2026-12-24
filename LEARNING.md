@@ -37,7 +37,7 @@
 
 - Faced a main exception in intelliJ then later made my folder as Java source root and the files in the folder are then made java executable files.
 
---------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------------------
 
 ### Day 2: Control flow, Arrays, Methods, Strings
 
@@ -74,7 +74,7 @@
 
 -Did comparison checking for counting vowels but it returns string and not boolean so changed it into if("aeiou".indexOf(c)>=0).
 
----------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------------------
 
 ### Day 3: Classes, inheritance, packages
 
@@ -116,7 +116,7 @@
 
 - Had some difficulties in commiting files to GitHub because of unresolved files, then used AI assistance to figure out the exact problem I need to solve. 
 
---------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------------------
 
 ### Day 4: Encapsulation, static, abstraction, lambdas
 
@@ -154,7 +154,7 @@
 
 - Faced some exception error because of gap but fixed it with .trim().
 
----------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------------------
 
 ### Day 5: Polymorphism, the Object class, finish v0
 
@@ -177,7 +177,7 @@
 
 - Faced something difficulties in commiting the files and later used commands and pushed it into github.
 
-
+------------------------------------------------------------------------------------------------------------------------------------------
 ### Week 1 checkpoint
 
 ### Proof task
@@ -256,7 +256,7 @@ I can, without looking anything up:
 
 - Custom comparator ordering with return statement was complex, so learnt a new way to perform the action. 
 
----------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------------------
 
 ### Day 2: Streams, Optional, dates, money
 
@@ -290,7 +290,9 @@ I can, without looking anything up:
 
 #### Challenges/Mistakes
 
---------------------------------------------------------------------------------------------------------
+- Whenever the program is executed the reports also executing since it is in print statement but later I converted it into methods and will be called when it is needed. 
+
+------------------------------------------------------------------------------------------------------------------------------------------
 
 ### Day 3: Maven and testing
 1. [x] Watch (33 min): Section 7, all four lectures. Take the Maven and Java Project Structure quiz.
@@ -345,7 +347,7 @@ I can, without looking anything up:
 #### Challenges/Mistakes
 
 - Converting into maven resulted in compact middle packages and treated the inner folder as sources root, so removed the appearance of my project from compact middle packages to simple directory structure. 
---------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------------------
 
 ### Day 4:  SQL refresh and JDBC basics
 
@@ -392,7 +394,7 @@ I can, without looking anything up:
 
 #### Challenges/Mistakes
 
---------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------------------
 ### Day 5:  Transactions, finish v1
 
 1. [x] Watch (26 min): Section 9: Inserting and Updating with JDBC; JDBC Transactions; Why Raw JDBC Becomes Painful. Take the JDBC Essentials quiz.
@@ -415,7 +417,9 @@ I can, without looking anything up:
 
 #### Challenges/Mistakes
 
+- The transaction did not rollback since I did not put connection.rollback(), later after including it, it worked.
 
+------------------------------------------------------------------------------------------------------------------------------------------
 ### Week 2 checkpoint
 
 ### Proof task
@@ -439,7 +443,7 @@ I can, without looking anything up:
 2. What is the difference between an intermediate and a terminal stream operation?
   - Terminal stream operation performs action like condition checking and printing in one statement and cannot be reused, few are ListOf(),count(),findFirst(), forEach(). Meanwhile, intermediate operations used to perform condition checking and is printed later, few are filter(), map(), etc.
 3. What made raw JDBC painful for you this week? Keep the answer for Week 4.
---------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------------------
 ## Week 3: Spring and Spring Boot REST
 
 ### Day 1: Why Spring, your first boot app, beans
@@ -471,7 +475,7 @@ I can, without looking anything up:
 
 #### Challenges/Mistakes
   
-------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------------------
 
 ### Day 2: Dependency Injection and auto-configuration
 
@@ -509,7 +513,8 @@ Three things Spring Boot configured automatically:
   
 #### Challenges/Mistakes
 
-----------------------------------------------------------
+- Changed the @Autowired DI into constructor DI. 
+-----------------------------------------------------------------------------------------------------------------------------------------
 ### Day 3: Controllers, DTOs, repositories
 
 1.[x] Watch (68 min): Section 12: How Spring Handles Requests; Building REST Controllers & Data Transfer Objects (DTOs); Connecting to the Database: Repository Interfaces.
@@ -549,8 +554,16 @@ Three things Spring Boot configured automatically:
 - interface Repository extends the JpaRepository -> this allows the CRUD operations.
 
 #### What I Learned
+
+- Established relationship between Controllers, DTOs and repositories.
+- Handled request and responses and connected repository interface which extends JpaRepository.
+- Ticket is retrieved, created using @RequestMapping, @GetMapping, @RestController in controller package from postman. 
+- The request and response are handled in dtos. 
+
 #### Challenges/Mistakes
 
+- Class name and Table name in database was different so the class was not recognized as proper table. So I included and mapped @Table = " ", to identify the right table. 
+  
 ------------------------------------------------------------------------------------------------------------------------------------------
 
 ### Day 4: Service layer,updates and validation
@@ -570,7 +583,8 @@ Three things Spring Boot configured automatically:
 
 #### What I Learned
 
-
+- All status moves and assignments are implemented in service layer and all mappings are done. Made fields to validate with @Valid and @NotBlank.
+- Created a customer validator which makes sure the description of a ticket contains at least 20 characters.
 
 #### Challenges/Mistakes
 
@@ -588,6 +602,186 @@ Three things Spring Boot configured automatically:
 
 #### What I Learned
 
+- Created a global exception handler which handles exception that arises in API request/response. 
+- Created endpoints for Users and Comments. 
+
 #### Challenges/Mistakes
 
+- A blank name is created in postman, So handled it with @NotBlank, @Valid and exception handling.
+------------------------------------------------------------------------------------------------------------------------------------------
 
+### Week 3 checkpoint
+
+### Proof task
+
+Add a Label resource to TaskDesk from end to end: entity,repository, service, controller and payload records. Support POST /api/labels and GET /api/labels. A blank name returns 400, and a duplicate name returns 409. Show it working in Postman.
+
+I can, without looking anything up:
+
+1.[x] Explain what a bean is and how Spring decides which one to inject.
+2.[x] Explain why constructor injection is preferred to field injection.
+3.[x] Trace a request from the dispatcher servlet through controller, service and repository, and back.
+4.[x] Explain why a controller does not return an entity.
+5.[x] Add validation to a request and return field-level errors.
+6.[x] Choose the status code for a create, a missing resource, a validation failure and a conflict.
+7.[x] Change configuration for each environment with profiles and no code change.
+8.[x] Explain what auto-configuration did for my data source
+
+Reading questions:
+- What is the difference between @Component , @Service , @Repository and @Bean ?
+- What does Spring Boot add on top of the Spring Framework?
+- Which Express habit had no direct Spring equivalent, and what did you do instead?
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
+## Week 4: JPA and Hibernate
+
+### Day 1: Entity mapping and query methods
+
+1. [ ] Watch (45 min): Section 13: JPA & Hibernate: Entity Mapping Fundamentals; Spring Data JPA Repositories & Query Methods.
+2. [ ] Read: The Query Methods pages in the Spring Data JPA reference.
+3. [ ] Build: Tighten your mappings: column constraints, enums stored as strings, and created and updated timestamps. Add derived queries for tickets by status, by assignee and status, and a count by priority.Add one JPQL query that searches the title and description by keyword.
+4. [ ] Log: Turn on SQL logging. Write down the SQL each endpoint fires and anything that surprises you.
+5. [ ] Drill: Two Exercism exercises.
+6. [ ] Done when: You can predict the SQL for each repository method before you run it.
+
+#### Notes
+
+
+#### What I Learned
+
+SQL logging:
+
+- Enabled Hibernate SQL logging.
+- Enabled formatted SQL.
+- Observed SQL generated by Hibernate.
+
+
+#### Challenges/Mistakes
+
+------------------------------------------------------------------------------------------------------------------------------------------
+### Day 2: Sorting, pagination, projections
+
+1. [ ] Watch (44 min): Section 13: Sorting & Pagination with Spring Data JPA; Projections & Aggregations in Spring Data JPA.
+2. [ ] Read: The paging and sorting pages and the Projections page in the Spring Data JPA reference.
+3. [ ] Build: Make GET /api/tickets accept status , priority , page , size and sort , and return a page with totals. Serve the list from a projection of id, title, status, priority and assignee name. Add GET /api/reports/summary with counts by status and by agent, computed in the database.
+4. [ ] Drill: Course exercises "Build Pagination for Product Results" and "Build an Order Summary Projection".
+5. [ ] Done when: The list endpoint never loads a full table, which you confirm in the SQL log.
+
+#### Notes
+
+
+#### What I Learned
+
+
+#### Challenges/Mistakes
+
+------------------------------------------------------------------------------------------------------------------------------------------
+### Day 3: Persistence context and relationships
+
+1. [ ] Watch (36 min): Section 13: Hibernate Entity Lifecycle & Persistence Context; Entity Relationships & JPA Mappings.
+2. [ ] Read: The one-to-many and many-to-many mapping articles in Vlad Mihalcea's Hibernate tutorials.
+3. [ ] Build: Map the relationships. A ticket has one reporter and one assignee. A ticket has many comments,mapped in both directions. Tickets and labels are many-to-many. Add endpoints to attach and remove labels and to list a ticket's comments.
+4. [ ] Log: For each relationship, write which side owns it and why. Draw the entity diagram by hand.
+5. [ ] Drill: One Exercism exercise.
+6. [ ] Done when: Your schema has no foreign key column you did not intend
+
+#### Notes
+
+
+#### What I Learned
+
+- Relationship mappings
+
+1. Ticket - Comment (One-to-Many)
+   - Owning side: Comment
+   - Foreign key: comments.ticket_id
+   - Inverse side: Ticket.comments
+
+2. Ticket - Label (Many-to-Many)
+   - Owning side: Ticket
+   - Inverse side: Label.tickets
+   - Join table: ticket_labels
+   - Foreign keys: ticket_id, label_id
+
+3. Ticket - User (Many-to-One)
+   - Owning side: Ticket
+   - Foreign keys: tickets.reporter_id and tickets.assignee_id
+
+#### Challenges/Mistakes
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
+### Day 4: Cascading, transactions, N+1
+
+1. [ ] Watch (41 min): Section 13: JPA Cascading & Transactions; Fetch Strategies, Orphan Removal & N+1 Queries. Take the Hibernate and Spring Data JPA quiz.
+2. [ ] Read: Vlad Mihalcea's N+1 query problem with JPA and Hibernate.
+3. [ ] Build: Deleting a ticket removes its comments and never its users. Mark service methods that write more than once as transactional, and prove the rollback with a test. Then create an N+1 on purpose: list 50 tickets with assignee names and count the SQL statements. Fix it two different ways.
+4. [ ] Log: Record the statement count before and after each fix.
+5. [ ] Drill: Course exercise "Diagnose a Slow Spring Data JPA Application".
+6. [ ] Done when: Listing 50 tickets fires no more than two SQL statements.
+
+#### Notes
+
+
+#### What I Learned
+
+
+- Problem: Fetching 50 tickets and accessing each assignee caused 51 SQL statements:
+- 1 query to fetch tickets.
+- 50 queries to fetch assignees.
+
+- Solution 1: JOIN FETCH :
+- Used JPQL LEFT JOIN FETCH to retrieve tickets and assignees together.
+- Result: 1 SQL statement.
+
+- Solution 2: EntityGraph :
+Used @EntityGraph(attributePaths = {"assignee"}) to specify
+that assignees should be fetched with tickets.
+Result: 1 SQL statement.
+
+- Conclusion : Both approaches solved the N+1 problem.
+
+
+#### Challenges/Mistakes
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
+### Day 5: Test it properly, finish v3
+
+1. [ ] Watch: No new video. Re-watch any section 13 lecture you could not rebuild from memory.
+2. [ ] Read: The testing chapter of the Spring Boot reference, for repository tests, controller tests with MockMvc, and full application tests.
+3. [ ] Build: Write a repository test for every custom query. Write controller tests for the success case and for 400, 404 and 409. Write one full test that creates a ticket, assigns it, comments on it and resolves it. Tag v3 .
+4. [ ] Drill: None. The checkpoint proof task takes this slot.
+5. [ ] Done when: mvn verify runs 30 or more tests and all pass.
+
+#### Notes
+
+
+#### What I Learned
+
+
+#### Challenges/Mistakes
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
+### Week 4 checkpoint
+
+### Proof task
+
+Add attachments to TaskDesk. A ticket has many attachments, each with a file name, a size and the user who uploaded it. Build a paginated GET /api/tickets/{id}/attachments served from a projection, and write one repository test. Then show from the SQL log that listing attachments for 20 tickets fires no more than two queries.
+
+1. [ ] Map a one-to-many and a many-to-many relationship, and name the owning side.
+2. [ ] Explain the persistence context, and why changing a managed entity saves without a call to save .
+3. [ ] Explain lazy and eager fetching, and what causes a LazyInitializationException .
+4. [ ] Spot an N+1 in the SQL log and fix it two ways.
+5. [ ] Write a derived query and a JPQL query, and say when each fits.
+6. [ ] Paginate and sort without loading the whole table.
+7. [ ] Explain what @Transactional does and which layer it belongs in.
+8. [ ] Write a repository test and a controller test.
+
+Reading questions:
+
+- Why is eager fetching not a fix for the N+1 problem?
+- When is a projection a better choice than an entity?
+- What does orphan removal do that cascade remove does not?

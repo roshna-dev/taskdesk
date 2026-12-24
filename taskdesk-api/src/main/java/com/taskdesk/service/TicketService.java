@@ -2,14 +2,22 @@ package com.taskdesk.service;
 
 import com.taskdesk.api.dto.TicketRequest;
 import com.taskdesk.api.dto.TicketResponse;
-import com.taskdesk.api.exception.InvalidStatusTransitionException;
 import com.taskdesk.api.exception.TicketNotFoundException;
 import com.taskdesk.model.Ticket;
+import com.taskdesk.model.TicketPriority;
+import com.taskdesk.model.TicketStatus;
 import com.taskdesk.model.User;
 import com.taskdesk.repository.TicketJpaRepository;
+import com.taskdesk.repository.TicketListProjection;
 import com.taskdesk.repository.UserJpaRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestBody;
+import com.taskdesk.model.Label;
+import com.taskdesk.repository.LabelJpaRepository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -18,11 +26,13 @@ public class TicketService {
 
     private final TicketJpaRepository ticketRepository;
     private final UserJpaRepository userRepository;
+    private final LabelJpaRepository labelRepository;
 
     public TicketService(TicketJpaRepository ticketRepository,
-                         UserJpaRepository userRepository) {
+                         UserJpaRepository userRepository,LabelJpaRepository labelRepository) {
         this.ticketRepository = ticketRepository;
         this.userRepository = userRepository;
+        this.labelRepository = labelRepository;
     }
 
     public List<TicketResponse> getAllTickets() {
@@ -32,13 +42,13 @@ public class TicketService {
                 .toList();
     }
 
-    public TicketResponse getTicketById(Long id) {
+    public TicketResponse getTicketById(Integer id) {
         Ticket ticket = ticketRepository.findById(id)
                 .orElseThrow(() -> new TicketNotFoundException("Ticket not found"));
 
         return convertToResponse(ticket);
     }
-
+    @Transactional
     public TicketResponse createTicket(TicketRequest request) {
 
         User reporter = userRepository.findById(request.reporterId())
@@ -49,11 +59,15 @@ public class TicketService {
             assignee = userRepository.findById(request.assigneeId())
                     .orElseThrow(() -> new RuntimeException("Assignee not found"));
         }
+
+        TicketStatus status = TicketStatus.valueOf(request.status().trim().toUpperCase());
+        TicketPriority priority = TicketPriority.valueOf(request.priority().trim().toUpperCase());
+
         Ticket ticket = new Ticket(
                 request.title(),
                 request.description(),
-                request.status(),
-                request.priority(),
+                status,
+                priority,
                 reporter,
                 assignee
         );
@@ -68,15 +82,16 @@ public class TicketService {
                 ticket.getId(),
                 ticket.getTitle(),
                 ticket.getDescription(),
-                ticket.getStatus(),
-                ticket.getPriority(),
+                ticket.getStatus().name(),
+                ticket.getPriority().name(),
                 ticket.getReporter().getId(),
                 ticket.getAssignee() !=null?ticket.getAssignee().getId():null,
                 ticket.getCreatedAt(),
                 ticket.getUpdatedAt()
         );
     }
-    public TicketResponse updateTicket(Long id,TicketRequest request) {
+    @Transactional
+    public TicketResponse updateTicket(Integer id,TicketRequest request) {
         Ticket ticket = ticketRepository.findById(id)
                 .orElseThrow(()-> new TicketNotFoundException("Ticket not found"));
 
@@ -88,10 +103,12 @@ public class TicketService {
             assignee= userRepository.findById(request.assigneeId())
                     .orElseThrow(() -> new RuntimeException("Assignee not found"));
         }
+        TicketStatus status = TicketStatus.valueOf(request.status().trim().toUpperCase());
+        TicketPriority priority = TicketPriority.valueOf(request.priority().trim().toUpperCase());
         ticket.setTitle(request.title());
         ticket.setDescription(request.description());
-        ticket.setStatus(request.status());
-        ticket.setPriority(request.priority());
+        ticket.setStatus(status);
+        ticket.setPriority(priority);
         ticket.setReporter(reporter);
         ticket.setAssignee(assignee);
 
@@ -99,23 +116,25 @@ public class TicketService {
         return convertToResponse(updatedTicket);
 
     }
-    public TicketResponse updateStatus(Long id,String newStatus){
+    @Transactional
+    public TicketResponse updateStatus(Integer id,TicketStatus newStatus){
         Ticket ticket=ticketRepository.findById(id)
                 .orElseThrow(() -> new TicketNotFoundException("Ticket not found"));
-        String currentStatus = ticket.getStatus();
-        boolean validTransition = (currentStatus.equals("OPEN") && newStatus.equals("IN_PROGRESS") ||
-                currentStatus.equals("IN_PROGRESS")&& newStatus.equals("RESOLVED") ||
-                currentStatus.equals("RESOLVED") && newStatus.equals("CLOSED") ||
-                currentStatus.equals("RESOLVED") && newStatus.equals("OPEN"));
-        if(!validTransition){
-            throw new InvalidStatusTransitionException("Cannot move ticket from "+currentStatus+" to "+newStatus);
-        }
-        ticket.setStatus(newStatus);
+
+        TicketStatus currentStatus = ticket.getStatus();
+//        boolean validTransition = (currentStatus.equals("OPEN") && newStatus.equals("IN_PROGRESS") ||
+//                currentStatus.equals("IN_PROGRESS")&& newStatus.equals("RESOLVED") ||
+//                currentStatus.equals("RESOLVED") && newStatus.equals("CLOSED") ||
+//                currentStatus.equals("RESOLVED") && newStatus.equals("OPEN"));
+//        if(!validTransition){
+//            throw new InvalidStatusTransitionException("Cannot move ticket from "+currentStatus+" to "+newStatus);
+//        }
+        ticket. changeStatus(newStatus);
         Ticket updatedTicket = ticketRepository.save(ticket);
         return convertToResponse(updatedTicket);
     }
-
-    public TicketResponse updateAssignee(Long id,Integer assigneeId){
+    @Transactional
+    public TicketResponse updateAssignee(Integer id,Integer assigneeId){
         Ticket ticket = ticketRepository.findById(id)
                 .orElseThrow(() -> new TicketNotFoundException("Ticket not found"));
         User assignee = userRepository.findById(assigneeId)
@@ -124,10 +143,63 @@ public class TicketService {
         Ticket updatedTicket = ticketRepository.save(ticket);
         return convertToResponse(updatedTicket);
     }
-
-    public void deleteTicket(Long id) {
+    @Transactional
+    public void deleteTicket(Integer id) {
         Ticket ticket=ticketRepository.findById(id)
                 .orElseThrow(() -> new TicketNotFoundException("Ticket not found"));
         ticketRepository.delete(ticket);
+    }
+    public Page<TicketListProjection> getTickets(
+            TicketStatus status,
+            TicketPriority priority,
+            int page,
+            int size,
+            String sort
+    ) {
+        String[] sortDetails = sort.split(",");
+
+        String sortField = sortDetails[0];
+
+        Sort.Direction direction = sortDetails.length > 1
+                ? Sort.Direction.fromString(sortDetails[1])
+                : Sort.Direction.ASC;
+
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by(direction, sortField)
+        );
+
+        return ticketRepository.findTicketsWithFilters(
+                status,
+                priority,
+                pageable
+        );
+    }
+    @Transactional
+    public void addLabel(Integer ticketId, Integer labelId) {
+
+        Ticket ticket = ticketRepository.findById(ticketId)
+                .orElseThrow(() -> new TicketNotFoundException("Ticket not found"));
+
+        Label label = labelRepository.findById(labelId)
+                .orElseThrow(() -> new RuntimeException("Label not found"));
+
+        ticket.addLabel(label);
+
+        ticketRepository.save(ticket);
+    }
+    @Transactional
+    public void removeLabel(Integer ticketId, Integer labelId) {
+
+        Ticket ticket = ticketRepository.findById(ticketId)
+                .orElseThrow(() -> new TicketNotFoundException("Ticket not found"));
+
+        Label label = labelRepository.findById(labelId)
+                .orElseThrow(() -> new RuntimeException("Label not found"));
+
+        ticket.removeLabel(label);
+
+        ticketRepository.save(ticket);
     }
 }

@@ -2,9 +2,9 @@ package com.taskdesk.model;
 
 import com.taskdesk.api.exception.InvalidStatusTransitionException;
 import jakarta.persistence.*;
-import com.taskdesk.api.*;
 import java.util.Date;
 import java.util.*;
+
 
 @Entity
 @Table(name="tickets")
@@ -13,24 +13,41 @@ public class Ticket {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+    @Column(nullable = false, length = 150)
     private String title;
+    @Column(nullable = false, length = 2000)
     private String description;
-    private String status;
-    private String priority;
+    @Column(nullable = false, length = 20)
+    @Enumerated(EnumType.STRING)
+    private TicketStatus status;
+    @Column(nullable = false, length = 20)
+    @Enumerated(EnumType.STRING)
+    private TicketPriority priority;
     @ManyToOne
     @JoinColumn(name="reporter_id")
     private User reporter;
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name="assignee_id")
     private User assignee;
+    @Temporal(TemporalType.TIMESTAMP)
+    @Column(nullable = false, updatable = false)
     private Date createdAt;
+    @Temporal(TemporalType.TIMESTAMP)
+    @Column(nullable = false)
     private Date updatedAt;
     @OneToMany(mappedBy = "ticket", cascade = CascadeType.ALL)
     private List<Comment> comments = new ArrayList<>();
+    @ManyToMany
+    @JoinTable(
+            name = "ticket_labels",
+            joinColumns = @JoinColumn(name = "ticket_id"),
+            inverseJoinColumns = @JoinColumn(name = "label_id")
+    )
+    private Set<Label> labels = new HashSet<>();
 
     public Ticket() {}
 
-    public Ticket(String title, String description, String status, String priority, User reporter, User assignee) {
+    public Ticket(String title, String description, TicketStatus status, TicketPriority priority, User reporter, User assignee) {
         //this.id = nextId++;
         this.title = title;
         this.description = description;
@@ -38,8 +55,6 @@ public class Ticket {
         this.priority = priority;
         this.reporter = reporter;
         this.assignee = assignee;
-        this.createdAt = new Date();
-        this.updatedAt = new Date();
     }
     public int getId() {
         return id;
@@ -59,19 +74,15 @@ public class Ticket {
         public void setDescription(String description) {
         this.description = description;
     }
-    public String getStatus() {
+    public TicketStatus getStatus() {
         return status;
     }
-        public void setStatus(String status) {
+        public void setStatus(TicketStatus status) {
         this.status = status;
     }
-    public String getPriority() {
-        if(priority==null || (!priority.equalsIgnoreCase("low")&&!priority.equalsIgnoreCase("medium")&& !priority.equalsIgnoreCase("high") && !priority.equalsIgnoreCase("urgent"))) {
-            throw new IllegalStateException("Invalid priority: "+priority);
-        }
-        return priority;
-    }
-        public void setPriority(String priority) {
+    public TicketPriority getPriority() {
+        return priority;}
+        public void setPriority(TicketPriority priority) {
         this.priority = priority;
     }
     public User getReporter() {
@@ -84,9 +95,7 @@ public class Ticket {
         return assignee;
     }
     public void setAssignee(User assignee) {
-        this.assignee = assignee;
-        this.updatedAt = new Date();
-    }
+        this.assignee = assignee;}
     public Date getCreatedAt() {
         return createdAt;
     }
@@ -99,24 +108,45 @@ public class Ticket {
     public void setUpdatedAt(Date updatedAt) {
         this.updatedAt = updatedAt;
     }
-    public boolean changeStatus(String newStatus) {
+    @PrePersist
+    protected void onCreate() {
+        Date now = new Date();
+
+        createdAt = now;
+        updatedAt = now;
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = new Date();
+    }
+    public Set<Label> getLabels() {
+        return labels;
+    }
+
+    public void addLabel(Label label) {
+        labels.add(label);
+        label.getTickets().add(this);
+    }
+
+    public void removeLabel(Label label) {
+        labels.remove(label);
+        label.getTickets().remove(this);
+    }
+    public boolean changeStatus(TicketStatus newStatus) {
         if (newStatus == null) return false;
 
-        else if (this.status.equals("OPEN") && newStatus.equals("IN_PROGRESS")) {
-            this.status = newStatus;
-            this.updatedAt = new Date();
+        else if (status == TicketStatus.OPEN && newStatus ==TicketStatus.IN_PROGRESS) {
+            status = newStatus;
             return true;
-        } else if (this.status.equals("IN_PROGRESS") && newStatus.equals("RESOLVED")) {
-            this.status = newStatus;
-            this.updatedAt = new Date();
+        } else if (status == TicketStatus.IN_PROGRESS && newStatus ==TicketStatus.RESOLVED) {
+            status = newStatus;;
             return true;
-        } else if (this.status.equals("RESOLVED") && newStatus.equals("OPEN")) {
-            this.status = newStatus;
-            this.updatedAt = new Date();
+        } else if (status == TicketStatus.RESOLVED && newStatus ==TicketStatus.OPEN) {
+            status = newStatus;
             return true;
-        } else if (this.status.equals("RESOLVED") && newStatus.equals("CLOSED")) {
-            this.status = newStatus;
-            this.updatedAt = new Date();
+        } else if (status == TicketStatus.RESOLVED && newStatus ==TicketStatus.CLOSED) {
+            status = newStatus;
             return true;
         } else {
             throw new InvalidStatusTransitionException(("Cannot change status from "+status+" to "+newStatus));
@@ -124,6 +154,7 @@ public class Ticket {
     }
     public void addComment(Comment comment){
         comments.add(comment);
+        comment.setTicket(this);
     }
 
     public List<Comment> getComments() {

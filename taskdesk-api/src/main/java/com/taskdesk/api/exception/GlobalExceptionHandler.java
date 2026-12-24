@@ -12,7 +12,7 @@ import java.util.Map;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
     @ExceptionHandler(TicketNotFoundException.class)
-    public ResponseEntity<Map<String, Object>> handleNotFound(TicketNotFoundException e) {
+    public ResponseEntity<Map<String, Object>> handleTicketNotFound(TicketNotFoundException e) {
         return buildError(
                 HttpStatus.NOT_FOUND,
                 e.getMessage(),
@@ -39,9 +39,27 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(UserNotFoundException.class)
-    public ResponseEntity<Map<String, Object>> handleNotFound(UserNotFoundException e) {
+    public ResponseEntity<Map<String, Object>> handleUserNotFound(UserNotFoundException e) {
         return buildError(
                 HttpStatus.NOT_FOUND,
+                e.getMessage(),
+                new HashMap<>()
+        );
+    }
+
+    @ExceptionHandler(LabelAlreadyExistsException.class)
+    public ResponseEntity<Map<String, Object>> handleAlreadyExists(LabelAlreadyExistsException e) {
+        return buildError(
+                HttpStatus.CONFLICT,
+                e.getMessage(),
+                new HashMap<>()
+        );
+    }
+
+    @ExceptionHandler(InvalidLabelNameException.class)
+    public ResponseEntity<Map<String, Object>> handleInvalidLabel(InvalidLabelNameException e) {
+        return buildError(
+                HttpStatus.BAD_REQUEST,
                 e.getMessage(),
                 new HashMap<>()
         );

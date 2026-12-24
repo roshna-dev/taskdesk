@@ -25,7 +25,7 @@ public class CommentService {
         this.userJpaRepository = userJpaRepository;
         this.ticketJpaRepository = ticketJpaRepository;
     }
-    public List<CommentResponse> getComments(Long ticketId){
+    public List<CommentResponse> getComments(Integer ticketId){
         ticketJpaRepository.findById(ticketId)
                 .orElseThrow(()-> new TicketNotFoundException("Ticket not found"));
 
@@ -35,7 +35,7 @@ public class CommentService {
                 .toList();
     }
     public CommentResponse addComment(
-            Long ticketId,
+            Integer ticketId,
             CommentRequest request) {
 
         Ticket ticket = ticketJpaRepository.findById(ticketId)
